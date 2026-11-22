@@ -6,44 +6,73 @@
   --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /* Neutral palette */
-  --color-dark-200: #525252;
-  --color-light-blue-100: #f5f5f5;
-  --color-light-blue-200: #e5e5e5;
+  /* Brand palette */
+  --color-ink: #0c0e0c;
+  --color-brand: #d8323c;
+  --color-brand-dark: #b02830;
+  --color-mist: #eaebea;
+  --color-accent: #ffd60a;
 
-  --color-badge-green: #f5f5f5;
-  --color-badge-red: #000000;
-  --color-badge-yellow: #e5e5e5;
+  /* Muted text on dark */
+  --color-dark-200: #9a9c9a;
 
-  --color-badge-green-text: #171717;
+  /* Used by gradient-border and gradient-hover (dark translucent stops) */
+  --color-light-blue-100: #0c0e0c40;
+  --color-light-blue-200: #0c0e0c80;
+
+  /* Solid card surface */
+  --color-card: #1c201c;
+
+  /* Badges */
+  --color-badge-green: #eaebea;
+  --color-badge-red: #d8323c;
+  --color-badge-yellow: #b5b7b5;
+
+  --color-badge-green-text: #0c0e0c;
   --color-badge-red-text: #ffffff;
-  --color-badge-yellow-text: #171717;
+  --color-badge-yellow-text: #0c0e0c;
 }
 
-html,
+html {
+  @apply bg-ink;
+}
+
 body {
-  @apply bg-white text-black antialiased;
+  @apply bg-main text-mist;
 }
 
+/* Navbar positioning: kept from the custom version */
 main {
-  @apply min-h-screen pt-10;
+  @apply min-h-screen pt-[29px];
 }
 
 h1 {
-  @apply max-sm:text-[3rem] text-6xl text-black leading-tight xl:tracking-[-2px] font-semibold;
+  @apply max-sm:text-[3rem] text-6xl text-mist leading-tight xl:tracking-[-2px] font-semibold;
+}
+
+h1 .accent {
+  @apply text-accent;
+}
+
+/* Plain, unstyled links only; buttons and nav links keep their own classes */
+a:not([class]) {
+  @apply text-accent underline-offset-4 hover:underline;
 }
 
 h2 {
-  @apply max-sm:text-xl text-3xl text-dark-200 font-normal;
+  @apply max-sm:text-xl text-3xl text-dark-200;
 }
 
 label {
-  @apply text-dark-200 text-sm;
+  @apply text-dark-200;
 }
 
-input,
+input {
+  @apply w-full p-4 inset-shadow rounded-2xl focus:outline-none bg-white/5 text-mist placeholder:text-neutral-500;
+}
+
 textarea {
-  @apply w-full p-4 border border-black rounded-lg bg-white text-black placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-black;
+  @apply w-full p-4 inset-shadow rounded-2xl focus:outline-none bg-white/5 text-mist placeholder:text-neutral-500;
 }
 
 form {
@@ -52,28 +81,28 @@ form {
 
 @layer components {
   .text-gradient {
-    @apply text-black;
+    @apply text-mist;
   }
   .gradient-border {
-    @apply border border-black p-4 rounded-lg;
+    @apply bg-gradient-to-b from-light-blue-100 to-light-blue-200 p-4 rounded-2xl;
   }
   .primary-button {
-    @apply primary-gradient text-white rounded-md px-4 py-2 cursor-pointer w-full transition-colors;
+    @apply primary-gradient hover:primary-gradient-hover text-white rounded-full px-4 py-2 cursor-pointer w-full transition-colors;
   }
   .resume-nav {
-    @apply flex flex-row justify-between items-center p-4 border-b border-black;
+    @apply flex flex-row justify-between items-center p-4 border-b border-white/10;
   }
   .resume-summary {
     @apply flex flex-row items-center justify-center p-4 gap-4;
     .category {
-      @apply flex flex-row gap-2 items-center border border-neutral-200 rounded-lg p-4 w-full justify-between;
+      @apply flex flex-row gap-2 items-center bg-white/5 rounded-2xl p-4 w-full justify-between;
     }
   }
   .back-button {
-    @apply flex flex-row items-center gap-2 border border-black rounded-md p-2 transition-colors hover:bg-black hover:text-white;
+    @apply flex flex-row items-center gap-2 border border-white/15 rounded-lg p-2 shadow-sm transition-colors hover:bg-brand hover:border-brand hover:text-white;
   }
   .auth-button {
-    @apply primary-gradient rounded-md py-4 px-8 cursor-pointer w-[600px] max-md:w-full text-3xl font-semibold text-white transition-colors;
+    @apply primary-gradient hover:primary-gradient-hover rounded-full py-4 px-8 cursor-pointer w-[600px] max-md:w-full text-3xl font-semibold text-white transition-colors;
   }
   .main-section {
     @apply flex flex-col items-center gap-8 pt-12 max-sm:mx-2 mx-15 pb-5;
@@ -86,7 +115,7 @@ form {
   }
 
   .resume-card {
-    @apply flex flex-col gap-8 h-[560px] w-[350px] lg:w-[430px] xl:w-[490px] bg-white border border-neutral-200 rounded-lg p-4;
+    @apply flex flex-col gap-8 h-[560px] w-[550px] lg:w-[430px] xl:w-[490px] bg-linear-to-br from-brand/40 via-[#2a1214] to-card hover:from-brand/50 shadow-[0_8px_30px_rgba(0,0,0,0.45)] rounded-2xl p-4;
   }
 
   .resume-card-header {
@@ -97,12 +126,13 @@ form {
     @apply flex flex-col gap-8 w-1/2 px-8 max-lg:w-full py-6;
   }
 
+  /* Transparent so it blends into the page */
   .navbar {
-    @apply flex flex-row justify-between items-center bg-white border-b border-black p-4 w-full px-10 max-w-[1200px] mx-auto;
+    @apply flex flex-row justify-between items-center bg-transparent rounded-full p-4 w-full px-10 max-w-[1200px] mx-auto;
   }
 
   .score-badge {
-    @apply flex flex-row items-center justify-center py-1 px-2 gap-4 rounded-md border border-black;
+    @apply flex flex-row items-center justify-center py-1 px-2 gap-4 rounded-[96px] bg-accent/10 text-accent;
   }
 
   .form-div {
@@ -110,36 +140,64 @@ form {
   }
 
   .uplader-drag-area {
-    @apply relative p-8 text-center transition-colors duration-300 cursor-pointer bg-white border border-dashed border-black rounded-lg min-h-[208px] hover:bg-neutral-50;
+    @apply relative p-8 text-center transition-all duration-700 cursor-pointer bg-white/5 hover:bg-white/10 rounded-2xl min-h-[208px];
   }
   .uploader-selected-file {
-    @apply flex items-center justify-between p-3 border border-neutral-200 rounded-lg;
+    @apply flex items-center justify-between p-3 bg-white/5 rounded-2xl;
   }
 }
 
+/* ---------- Background utilities (CSS versions of the SVGs) ---------- */
+
+/* Auth: dramatic red glow bleeding in from the corner */
+@utility bg-auth {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(216, 50, 60, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(216, 50, 60, 0.2) 0%, transparent 40%),
+    linear-gradient(160deg, #0c0e0c 0%, #1a0d0f 60%, #0c0e0c 100%);
+  background-attachment: fixed;
+}
+
+/* Main: calm and dark, red tint at the top */
+@utility bg-main {
+  background:
+    radial-gradient(ellipse at top, rgba(216, 50, 60, 0.22) 0%, transparent 60%),
+    linear-gradient(180deg, #111411 0%, #0c0e0c 100%);
+  background-attachment: fixed;
+}
+
+/* Small: for cards, badges and buttons; mostly dark with a soft corner glow */
+@utility bg-small {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(216, 50, 60, 0.35) 0%, transparent 90%),
+    linear-gradient(135deg, #1a0d0f 0%, #0c0e0c 100%);
+}
+
+/* ---------- Utilities (same structure as the original, dark/red colors) ---------- */
+
 @utility bg-gradient {
-  background: #ffffff;
+  background: linear-gradient(to bottom, #0c0e0c 60%, #3a1317);
 }
 
 @utility text-gradient {
-  @apply text-black;
+  @apply text-mist;
 }
 
 @utility gradient-hover {
-  @apply bg-neutral-100;
+  @apply bg-gradient-to-b from-light-blue-100 to-light-blue-200;
 }
 
 @utility primary-gradient {
-  background: #000000;
+  background: #d8323c;
 }
 
 @utility primary-gradient-hover {
-  background: #262626;
+  background: #b02830;
 }
 
 @utility inset-shadow {
-  box-shadow: none;
-  border: 1px solid #000000;
+  box-shadow: inset 0 0 12px 0 rgba(216, 50, 60, 0.25);
+  backdrop-filter: blur(10px);
 }
 
 @keyframes fadeIn {

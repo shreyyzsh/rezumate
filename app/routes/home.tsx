@@ -1,13 +1,40 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import Navbar from "~/components/Navbar";
+import { resumes } from "../../constants";
+import ResumeCard from "~/components/ResumeCard";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Rezumate" },
+    { name: "description", content: "AI Resume Analyzer" },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  return <main className="bg-[url('/images/bg-main.svg')] bg-cover">
+
+    <Navbar />
+
+    <section className="main-section">
+
+      <div className="page-heading py-16">
+
+        <h1>Land the Interview, Not the Rejection Pile.</h1>
+        <h2>Get AI-powered resume ratings, actionable feedback tailored to each role, and a single dashboard to track every application.</h2>
+
+      </div>
+      
+      {resumes.length > 0 && (
+        <div className="resumes-section">
+          {resumes.map((resume) => (
+            <ResumeCard key={resume.id} resume={resume} />
+          ))}
+        </div>
+      )}
+    </section>
+
+
+
+
+  </main>
 }
