@@ -16,15 +16,17 @@ const ResumeCard = ({ resume }: { resume: Resume } ) => {
                     </h3>
                 </div>
 
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                     <ScoreCircle score = {resume.feedback.  overallScore} />
                 </div> 
             </div>
 
             <div className="gradient-border animate-in fade-in duration-1000">
                 <div className="w-full h-full">
-                    <img src={resume.imagePath} alt="resume"
-                    className="w-full h-87.5 max-sm:h-50 object-cover obect-top" />
+                    <img 
+                    src={resume.imagePath} 
+                    alt="resume"
+                    className="w-full h-87.5 max-sm:h-70 object-cover object-top"></img>
                 </div>
             </div>
         </Link>
