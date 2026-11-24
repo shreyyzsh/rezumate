@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import FileUploader from '~/components/FileUploader';
 import Navbar from '~/components/Navbar';
 
 const Upload = () => {
@@ -28,7 +29,7 @@ const Upload = () => {
                         </>
                     )}
                     {!isProcessing && (
-                        <form id='upload-form' onSubmit={handleSubmit} className='flex flex-col gap-4 mt-8'>
+                        <form id='upload-form' onSubmit={handleSubmit} className='flex flex-col gap-4 mt-4'>
                             <div className='form-div'>
                                 <label htmlFor="company-name">Company Name</label>
                                 <input type="text" name='company-name' placeholder='Company Name' id='company-name'/>
@@ -39,12 +40,12 @@ const Upload = () => {
                             </div>
                             <div className='form-div'>
                                 <label htmlFor="job-description">Job Description</label>
-                                <textarea rows={5} name='job-description' placeholder='Job Description' id='job-description'/>
+                                <textarea rows={3} name='job-description' placeholder='Job Description' id='job-description'/>
                             </div>
 
                             <div className='form-div'>
                                 <label htmlFor="uploader">Upload Resume</label>
-                                <div>Uploader</div>
+                                <FileUploader />
                             </div>
 
                             <button className='primary-button' type='submit'>Analyze Resume</button>
